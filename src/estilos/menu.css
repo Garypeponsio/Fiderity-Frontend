@@ -1,0 +1,153 @@
+:root{
+  --sidebar-bg: #3f8d78; /* Tu color verde elegante */
+  --sidebar-accent: rgba(255,255,255,0.1);
+  --content-bg: #f6f7f9;
+  --card-bg: #ffffff;
+  --muted: #6b7280;
+  --radius-xl: 18px;
+  --radius-lg: 12px;
+  --shadow-soft: 0 8px 20px rgba(17,24,39,0.06);
+  --header-height: 60px; /* Altura del Topbar móvil */
+}
+
+/* Reset básico */
+html,body,#root{ height:100%; }
+body{ margin:0; font-family: Inter, system-ui, sans-serif; background: var(--content-bg); color:#111827; }
+
+/* --- ESTRUCTURA PRINCIPAL (SHELL) --- */
+.app-shell { 
+  display: flex; 
+  height: 100vh; 
+  overflow: hidden; 
+}
+
+/* --- SIDEBAR (Barra Lateral) --- */
+.sidebar {
+  width: 280px; /* Ancho fijo */
+  background: var(--sidebar-bg);
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  transition: all 0.3s;
+  height: 100vh;
+}
+
+/* IMPORTANTE: Comportamiento Responsivo del Sidebar */
+@media (min-width: 992px) {
+  /* En escritorio: Siempre visible y fijo */
+  .sidebar {
+    position: static !important;
+    transform: none !important;
+    visibility: visible !important;
+  }
+  /* Ocultar botón cerrar en escritorio */
+  .offcanvas-header .btn-close { display: none; }
+}
+
+/* En móvil (controlado por Bootstrap Offcanvas) */
+.sidebar .offcanvas-body { padding:0; display:flex; flex-direction:column; height:100%; }
+
+/* Header del Sidebar */
+.sidebar-header { padding: 22px; border-bottom: 1px solid rgba(255,255,255,0.1); }
+.user-greet .hello { display:block; font-size:14px; color: rgba(255,255,255,0.85); }
+.user-greet .username { font-weight:700; font-size:18px; margin-top:4px; }
+
+/* Buscador */
+#formBuscarDesktop .form-control { border-radius: 10px; border:none; }
+#formBuscarDesktop .input-group-text { border:none; background: #fff; border-radius: 10px 0 0 10px; }
+
+/* Navegación */
+.sidebar-nav { padding: 20px 10px; overflow-y:auto; flex:1; }
+.sidebar-nav .nav-link {
+  display:flex; align-items:center; gap:12px;
+  color: rgba(255,255,255,0.8);
+  padding: 12px 14px;
+  border-radius: 12px;
+  margin-bottom:4px;
+  text-decoration:none;
+  transition: 0.2s;
+}
+.sidebar-nav .nav-link:hover { background: var(--sidebar-accent); color: #fff; }
+.sidebar-nav .nav-link.active { background: rgba(255,255,255,0.2); color:#fff; font-weight:600; }
+.sidebar-nav .nav-link i { font-size: 1.2rem; }
+
+/* Footer del Sidebar */
+.sidebar-sep { border-color: rgba(255,255,255,0.1); margin: 10px 0; }
+
+/* --- TOPBAR (Solo Móvil) --- */
+.topbar {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: var(--header-height);
+  z-index: 1030;
+  background: white;
+  border-bottom: 1px solid #eee;
+}
+
+/* --- CONTENIDO PRINCIPAL --- */
+.content {
+  flex: 1;
+  background: var(--content-bg);
+  height: 100vh;
+  overflow-y: auto; /* El scroll va aquí */
+  padding: 30px;
+}
+
+/* Ajuste móvil para el contenido */
+@media (max-width: 991.98px) {
+  .app-shell { display: block; } /* En móvil se apilan */
+  .content { 
+    padding: 20px; 
+    padding-top: calc(var(--header-height) + 20px); /* Espacio para el topbar */
+  }
+}
+
+/* --- ESTILOS DE TUS TARJETAS (Menu.jsx) --- */
+.page-title { font-size: 28px; margin:0 0 10px; font-weight:700; color: #111827; }
+.section-title { font-size:20px; margin-bottom:15px; font-weight:700; color: #374151; }
+
+/* Tarjetas rápidas (Inicio) */
+.quick-card {
+  background: var(--card-bg);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-soft);
+  text-decoration:none; color:inherit;
+  border: none;
+  transition: transform 0.2s;
+}
+.quick-card:hover { transform: translateY(-5px); }
+.quick-card i { color: var(--sidebar-bg); } /* Iconos del color del tema */
+.quick-card span { font-weight: 600; font-size: 0.95rem; }
+
+/* Mapa placeholder */
+.map-placeholder {
+  background: var(--card-bg);
+  border-radius: var(--radius-xl);
+  padding: 20px;
+  box-shadow: var(--shadow-soft);
+  text-align: center;
+}
+
+/* Tarjetas destacadas */
+.highlight-card { 
+  background: var(--card-bg); 
+  border-radius: var(--radius-lg); 
+  box-shadow: var(--shadow-soft); 
+  border: none;
+}
+
+/* --- AGREGAR AL FINAL DE menu.css --- */
+
+@media (min-width: 992px) {
+  .topbar {
+    display: none !important; /* !important fuerza la desaparición */
+  }
+  
+  /* Ajustamos el padding para que el contenido suba */
+  .content {
+    padding-top: 30px !important; 
+  }
+}
+
+.hover-scale { transition: transform 0.2s; }
+.hover-scale:hover { transform: translateY(-5px); }
